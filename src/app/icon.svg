@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#090F1E"/>
+  <rect x="47" y="9" width="6" height="6" rx="1.4" fill="#2563EB"/>
+  <rect x="54" y="16" width="4.5" height="4.5" rx="1" fill="#38BDF8"/>
+  <path d="M11 41.5L32 52.5L53 41.5V46.5L32 57.5L11 46.5V41.5Z" fill="#1E293B" stroke="#E2E8F0" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M13.5 39.2L32 49L50.5 39.2V42.4L32 52.2L13.5 42.4V39.2Z" fill="#F8FAFC"/>
+  <path d="M11 32.5L32 43.5L53 32.5V37.2L32 48.2L11 37.2V32.5Z" fill="#1E3A8A" stroke="#E2E8F0" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M13.5 30.2L32 40L50.5 30.2V33.4L32 43.2L13.5 33.4V30.2Z" fill="#F8FAFC"/>
+  <path d="M11 24.5L32 35.5L53 24.5V29L32 40L11 29V24.5Z" fill="#0F172A" stroke="#E2E8F0" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M11 24.5L32 13.5L53 24.5L32 35.5L11 24.5Z" fill="#0F172A" stroke="#E2E8F0" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M32 19.6L33.25 23.15L36.8 24.4L33.25 25.65L32 29.2L30.75 25.65L27.2 24.4L30.75 23.15L32 19.6Z" fill="#FDE68A"/>
+</svg>

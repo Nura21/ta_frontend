@@ -1,26 +1,632 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink-navy: #090f1e;
+  --slate-ink: #0f172a;
+  --slate-ink-soft: #1e293b;
+  --digital-blue: #2563eb;
+  --arcane-sky: #38bdf8;
+  --parchment-ivory: #fffdf8;
+  --shell-parchment: #f7f5ee;
+  --wizarding-gold: #f59e0b;
+  --wizarding-gold-light: #fde68a;
+  --connected-emerald: #34d399;
+  --banish-crimson: #9f1239;
+  --banish-rose: #e11d48;
+  --background: #f7f5ee;
+  --foreground: #0f172a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-arcane: var(--font-cinzel), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--shell-parchment);
+  color: var(--slate-ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+  /* 32x32px Custom Walnut Magic Wand Cursor (Hotspot 6, 6) */
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='w' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2378350F'/%3E%3Cstop offset='100%25' stop-color='%23291205'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='6' cy='6' r='5.2' fill='%23F59E0B' fill-opacity='0.28'/%3E%3Cpath d='M9 9 L28 28' stroke='url(%23w)' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M9 9 L12.8 12.8' stroke='%23F59E0B' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M6 0.8 L7.3 4.7 L11.2 6 L7.3 7.3 L6 11.2 L4.7 7.3 L0.8 6 L4.7 4.7 Z' fill='%23FDE68A' stroke='%23F59E0B' stroke-width='0.6'/%3E%3C/svg%3E") 6 6, auto;
+}
+
+/* Interactive Hover Variant: Bright White Star + Sky-Blue Shaft (#38BDF8) */
+button,
+a,
+select,
+input[type="submit"],
+[role="button"],
+#magical-owl {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='h' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338BDF8'/%3E%3Cstop offset='55%25' stop-color='%232563EB'/%3E%3Cstop offset='100%25' stop-color='%230F172A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='6' cy='6' r='5.8' fill='%2338BDF8' fill-opacity='0.36'/%3E%3Cpath d='M9 9 L28 28' stroke='url(%23h)' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M9 9 L13 13' stroke='%23FDE68A' stroke-width='3.7' stroke-linecap='round'/%3E%3Cpath d='M6 0.4 L7.5 4.5 L11.6 6 L7.5 7.5 L6 11.6 L4.5 7.5 L0.4 6 L4.5 4.5 Z' fill='%23FFFFFF' stroke='%2338BDF8' stroke-width='0.75'/%3E%3C/svg%3E") 6 6, pointer;
+}
+
+.font-arcane {
+  font-family: var(--font-cinzel), Georgia, serif;
+}
+
+/* Protected Shell Parchment Background with Ambient Glows */
+.shell-parchment {
+  background-color: #f7f5ee;
+  background-image:
+    radial-gradient(ellipse 680px 440px at 92% 4%, rgba(37, 99, 235, 0.075), transparent 68%),
+    radial-gradient(ellipse 620px 460px at 8% 96%, rgba(245, 158, 11, 0.085), transparent 68%);
+}
+
+/* Auth Starfield Deep Ink Navy Backdrop */
+.auth-backdrop {
+  background-color: #090f1e;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.22), transparent 46%),
+    radial-gradient(circle at 82% 18%, rgba(56, 189, 248, 0.14), transparent 42%),
+    radial-gradient(circle at 50% 88%, rgba(245, 158, 11, 0.12), transparent 50%),
+    linear-gradient(160deg, #070c18 0%, #090f1e 48%, #0f1b38 100%);
+}
+
+/* Enchanted Hero Banner */
+.arcane-hero {
+  background: linear-gradient(125deg, #090f1e 0%, #11224d 52%, #1d4ed8 100%);
+  border: 1px solid rgba(251, 191, 36, 0.26);
+  box-shadow:
+    0 12px 32px -12px rgba(9, 15, 30, 0.45),
+    inset 0 1px 0 rgba(253, 230, 138, 0.16);
+}
+
+@layer components {
+  /* Parchment Grimoire Card (Auth & Modals) */
+  .grimoire-card {
+    position: relative;
+    background: linear-gradient(180deg, #fffdf8 0%, #fbf6ea 100%);
+    border: 1px solid rgba(180, 140, 60, 0.28);
+    border-radius: 16px;
+    box-shadow:
+      0 24px 54px -18px rgba(9, 15, 30, 0.55),
+      0 0 0 1px rgba(253, 230, 138, 0.22) inset;
+  }
+
+  /* Dashboard / Table Magic Card */
+  .magic-card {
+    background-color: #fffdf8;
+    border: 1px solid rgba(180, 140, 60, 0.22);
+    border-radius: 16px;
+    box-shadow: 0 6px 20px -12px rgba(15, 23, 42, 0.16);
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms ease;
+  }
+
+  .magic-card-interactive:hover {
+    transform: translateY(-2px);
+    border-color: rgba(245, 158, 11, 0.38);
+    box-shadow: 0 14px 30px -14px rgba(15, 23, 42, 0.24);
+  }
+
+  /* Form Input */
+  .grimoire-input {
+    width: 100%;
+    background-color: #fffdf8;
+    border: 1px solid rgba(180, 140, 60, 0.3);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #0f172a;
+    transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  }
+
+  .grimoire-input::placeholder {
+    color: #94a3b8;
+  }
+
+  .grimoire-input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    background-color: #ffffff;
+  }
+
+  .grimoire-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  /* Crisp Custom Select with Balanced Chevron Spacing */
+  .grimoire-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 36px;
+    text-overflow: ellipsis;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 15px 15px;
+  }
+
+  .grimoire-input-error {
+    border-color: #e11d48;
+    background-color: #fff5f6;
+  }
+
+  .grimoire-input-error:focus {
+    border-color: #e11d48;
+    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.18);
+  }
+
+  /* Spell Action Buttons */
+  .btn-spell-add {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #2563eb 100%);
+    color: #ffffff;
+    border: 1px solid rgba(251, 191, 36, 0.42);
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.015em;
+    padding: 10px 16px;
+    box-shadow:
+      0 6px 16px -6px rgba(37, 99, 235, 0.52),
+      inset 0 1px 0 rgba(253, 230, 138, 0.22);
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 180ms ease,
+      border-color 180ms ease,
+      filter 180ms ease;
+  }
+
+  .btn-spell-add::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 20%,
+      rgba(253, 230, 138, 0.24) 48%,
+      transparent 76%
+    );
+    transform: translateX(-130%);
+    transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .btn-spell-add:hover:not(:disabled) {
+    transform: translateY(-1px);
+    border-color: rgba(253, 230, 138, 0.72);
+    box-shadow:
+      0 10px 24px -6px rgba(37, 99, 235, 0.62),
+      0 0 14px -2px rgba(245, 158, 11, 0.32);
+  }
+
+  .btn-spell-add:hover:not(:disabled)::after {
+    transform: translateX(130%);
+  }
+
+  .btn-spell-add:active:not(:disabled) {
+    transform: translateY(0) scale(0.985);
+  }
+
+  .btn-spell-add:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  .btn-spell-edit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+    border: 1px solid rgba(217, 119, 6, 0.32);
+    color: #92400e;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background 160ms ease;
+  }
+
+  .btn-spell-edit:hover:not(:disabled) {
+    transform: translateY(-1px);
+    border-color: rgba(217, 119, 6, 0.58);
+    box-shadow: 0 4px 12px -4px rgba(245, 158, 11, 0.45);
+    background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+  }
+
+  .btn-spell-edit:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .btn-spell-banish {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%);
+    border: 1px solid rgba(225, 29, 72, 0.28);
+    color: #9f1239;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background 160ms ease;
+  }
+
+  .btn-spell-banish:hover:not(:disabled) {
+    transform: translateY(-1px);
+    border-color: rgba(225, 29, 72, 0.54);
+    box-shadow: 0 4px 12px -4px rgba(225, 29, 72, 0.38);
+    background: linear-gradient(180deg, #ffe4e6 0%, #fecdd3 100%);
+  }
+
+  .btn-spell-banish:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .btn-spell-banish-solid {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    background: linear-gradient(135deg, #9f1239 0%, #e11d48 100%);
+    border: 1px solid rgba(254, 205, 211, 0.35);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 9px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    box-shadow: 0 6px 16px -6px rgba(225, 29, 72, 0.55);
+    transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+  }
+
+  .btn-spell-banish-solid:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+    box-shadow: 0 10px 22px -6px rgba(225, 29, 72, 0.65);
+  }
+}
+
+/* Backend Connection Breathing Emerald Orb */
+.api-orb {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: #34d399;
+  display: inline-block;
+  flex-shrink: 0;
+  animation: apiOrbBreathe 2.1s ease-in-out infinite;
+}
+
+.api-orb-offline {
+  background-color: #f43f5e;
+  box-shadow: 0 0 8px rgba(244, 63, 94, 0.6);
+  animation: none;
+}
+
+/* Keyframes */
+@keyframes apiOrbBreathe {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scale(0.86);
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.16);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.16);
+    box-shadow: 0 0 10px 2px rgba(52, 211, 153, 0.72);
+  }
+}
+
+@keyframes astrolabeSpinCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes astrolabeSpinCCW {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes orbitSparkCW {
+  from {
+    transform: rotate(0deg) translateX(52px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(52px) rotate(-360deg);
+  }
+}
+
+@keyframes orbitSparkCCW {
+  from {
+    transform: rotate(180deg) translateX(52px) rotate(-180deg);
+  }
+  to {
+    transform: rotate(540deg) translateX(52px) rotate(-540deg);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes runePulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: scale(0.82);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.22);
+  }
+}
+
+/* Fierce Owl Familiar Wing & Blink Physics */
+@keyframes owlWingLeftStroke {
+  0%,
+  100% {
+    transform: rotate(-16deg) scaleY(1);
+  }
+  42% {
+    transform: rotate(24deg) scaleY(0.84);
+  }
+  65% {
+    transform: rotate(12deg) scaleY(0.94);
+  }
+}
+
+@keyframes owlWingRightStroke {
+  0%,
+  100% {
+    transform: rotate(16deg) scaleY(1);
+  }
+  42% {
+    transform: rotate(-24deg) scaleY(0.84);
+  }
+  65% {
+    transform: rotate(-12deg) scaleY(0.94);
+  }
+}
+
+@keyframes owlEyeBlink {
+  0%,
+  91%,
+  100% {
+    transform: scaleY(1);
+  }
+  94%,
+  96% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes owlPerchedBreath {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+
+@keyframes owlStardustDrift {
+  0% {
+    opacity: 0.95;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--owl-dx, 0px), var(--owl-dy, 18px), 0) scale(0.15);
+  }
+}
+
+@keyframes branchDewPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    filter: drop-shadow(0 0 2px currentColor);
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px currentColor);
+  }
+}
+
+/* Custom Magic Wand Sparkling Bead Trail */
+.wand-bead {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 60;
+  will-change: transform, opacity;
+  animation: wandBeadDrop 720ms ease-out forwards;
+}
+
+@keyframes wandBeadDrop {
+  0% {
+    opacity: 0.96;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  65% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx, 0px), var(--dy, 18px), 0) scale(0.18);
+  }
+}
+
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+}
+
+.animate-astrolabe-cw {
+  animation: astrolabeSpinCW 18s linear infinite;
+}
+
+.animate-astrolabe-ccw {
+  animation: astrolabeSpinCCW 24s linear infinite;
+}
+
+.animate-orbit-cw {
+  animation: orbitSparkCW 2.4s linear infinite;
+}
+
+.animate-orbit-ccw {
+  animation: orbitSparkCCW 2.9s linear infinite;
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-rune-pulse {
+  animation: runePulse 2.4s ease-in-out infinite;
+}
+
+.animate-star-twinkle {
+  animation: starTwinkle 3.2s ease-in-out infinite;
+}
+
+.animate-owl-wing-left {
+  transform-box: fill-box;
+  transform-origin: 92% 48%;
+  animation: owlWingLeftStroke 0.72s ease-in-out infinite;
+}
+
+.animate-owl-wing-right {
+  transform-box: fill-box;
+  transform-origin: 8% 48%;
+  animation: owlWingRightStroke 0.72s ease-in-out infinite;
+}
+
+.animate-owl-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: owlEyeBlink 4.4s ease-in-out infinite;
+}
+
+.animate-owl-perch {
+  animation: owlPerchedBreath 3.4s ease-in-out infinite;
+}
+
+.animate-branch-dew {
+  animation: branchDewPulse 2.8s ease-in-out infinite;
+}
+
+.animate-modal-backdrop {
+  animation: modalBackdropIn 200ms ease-out both;
+}
+
+.animate-modal-card {
+  animation: modalCardIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-toast-in {
+  animation: toastIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-toast-out {
+  animation: toastOut 220ms ease-in both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .api-orb,
+  .animate-astrolabe-cw,
+  .animate-astrolabe-ccw,
+  .animate-orbit-cw,
+  .animate-orbit-ccw,
+  .animate-rune-pulse,
+  .animate-star-twinkle,
+  .animate-owl-wing-left,
+  .animate-owl-wing-right,
+  .animate-owl-eye,
+  .animate-owl-perch,
+  .animate-branch-dew {
+    animation: none !important;
+  }
+
+  .wand-bead {
+    display: none !important;
+  }
 }
