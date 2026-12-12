@@ -29,6 +29,7 @@ import { apiGet, ApiError } from "@/lib/apiClient";
 import { API_ENDPOINTS } from "@/lib/apiEndpoints";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
+import { WizardingLoader } from "@/components/magic/WizardingLoader";
 import type { Author, Book, PaginatedResponse, Publisher } from "@/types/api";
 
 ChartJS.register(
@@ -466,10 +467,10 @@ export default function DashboardPage() {
       </section>
 
       {/* 3 Interactive Chart.js Visualizations */}
-      <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <section className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2">
         {showPublisherChart ? (
           <div
-            className={`magic-card p-5 ${
+            className={`magic-card min-w-0 p-4 sm:p-5 ${
               realm === "publishers" ? "lg:col-span-2" : ""
             }`}
           >
@@ -482,11 +483,17 @@ export default function DashboardPage() {
             <div className="mt-4 h-[256px] w-full">
               {publisherChartData.labels.length > 0 ? (
                 <Bar data={publisherChartData} options={verticalBarOptions} />
+              ) : loading ? (
+                <div className="flex h-full items-center justify-center">
+                  <WizardingLoader
+                    variant="time-turner"
+                    label="Summoning house records..."
+                    compact
+                  />
+                </div>
               ) : (
                 <div className="flex h-full items-center justify-center text-xs text-slate-500">
-                  {loading
-                    ? "Summoning house records..."
-                    : "No publishing house telemetry yet."}
+                  No publishing house telemetry yet.
                 </div>
               )}
             </div>
@@ -495,7 +502,7 @@ export default function DashboardPage() {
 
         {showAuthorChart ? (
           <div
-            className={`magic-card p-5 ${
+            className={`magic-card min-w-0 p-4 sm:p-5 ${
               realm === "authors" ? "lg:col-span-2" : ""
             }`}
           >
@@ -508,11 +515,17 @@ export default function DashboardPage() {
             <div className="mt-4 h-[256px] w-full">
               {authorChartData.labels.length > 0 ? (
                 <Bar data={authorChartData} options={horizontalBarOptions} />
+              ) : loading ? (
+                <div className="flex h-full items-center justify-center">
+                  <WizardingLoader
+                    variant="time-turner"
+                    label="Summoning author ledger..."
+                    compact
+                  />
+                </div>
               ) : (
                 <div className="flex h-full items-center justify-center text-xs text-slate-500">
-                  {loading
-                    ? "Summoning author ledger..."
-                    : "No master author telemetry yet."}
+                  No master author telemetry yet.
                 </div>
               )}
             </div>
@@ -520,7 +533,7 @@ export default function DashboardPage() {
         ) : null}
 
         {showEraChart ? (
-          <div className="magic-card p-5 lg:col-span-2">
+          <div className="magic-card min-w-0 p-4 sm:p-5 lg:col-span-2">
             <h3 className="font-arcane text-base font-bold text-[#0F172A]">
               Time-Turner Chronicle by Era
             </h3>
@@ -530,11 +543,17 @@ export default function DashboardPage() {
             <div className="mt-4 h-[240px] w-full">
               {eraChartData.labels.length > 0 ? (
                 <Line data={eraChartData} options={lineOptions} />
+              ) : loading ? (
+                <div className="flex h-full items-center justify-center">
+                  <WizardingLoader
+                    variant="time-turner"
+                    label="Winding the Time-Turner..."
+                    compact
+                  />
+                </div>
               ) : (
                 <div className="flex h-full items-center justify-center text-xs text-slate-500">
-                  {loading
-                    ? "Winding the Time-Turner..."
-                    : "No publication era telemetry yet."}
+                  No publication era telemetry yet.
                 </div>
               )}
             </div>
@@ -564,7 +583,7 @@ export default function DashboardPage() {
 
         <div className="overflow-x-auto">
           {realm === "authors" ? (
-            <table className="w-full text-left text-sm">
+            <table className="w-full min-w-[540px] text-left text-sm">
               <thead>
                 <tr className="bg-[#090F1E] text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FDE68A]">
                   <th className="w-12 px-4 py-3 text-center">No</th>
@@ -605,7 +624,7 @@ export default function DashboardPage() {
               </tbody>
             </table>
           ) : realm === "publishers" ? (
-            <table className="w-full text-left text-sm">
+            <table className="w-full min-w-[540px] text-left text-sm">
               <thead>
                 <tr className="bg-[#090F1E] text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FDE68A]">
                   <th className="w-12 px-4 py-3 text-center">No</th>
@@ -646,7 +665,7 @@ export default function DashboardPage() {
               </tbody>
             </table>
           ) : (
-            <table className="w-full text-left text-sm">
+            <table className="w-full min-w-[540px] text-left text-sm">
               <thead>
                 <tr className="bg-[#090F1E] text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FDE68A]">
                   <th className="w-12 px-4 py-3 text-center">No</th>

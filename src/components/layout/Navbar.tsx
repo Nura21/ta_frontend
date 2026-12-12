@@ -69,8 +69,8 @@ export function Navbar({ onOpenMobileMenu }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-amber-900/15 bg-[#FFFDF8]/92 px-4 backdrop-blur-md sm:px-6">
-      {/* Left: Mobile Hamburger + Sparkle Crest + Cinzel Page Title */}
-      <div className="flex min-w-0 items-center gap-3">
+      {/* Left: Mobile Drawer Button + Cinzel Page Title */}
+      <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
         <button
           type="button"
           onClick={onOpenMobileMenu}
@@ -80,14 +80,7 @@ export function Navbar({ onOpenMobileMenu }: NavbarProps) {
           <Menu className="h-4 w-4" />
         </button>
 
-        <span
-          aria-hidden="true"
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#0F172A] to-[#2563EB] text-[#FDE68A] shadow-sm"
-        >
-          <Sparkles className="h-3.5 w-3.5" />
-        </span>
-
-        <h1 className="font-arcane truncate text-lg font-bold tracking-[0.025em] text-[#0F172A]">
+        <h1 className="font-arcane truncate text-base font-bold tracking-[0.025em] text-[#0F172A] sm:text-lg">
           {pageTitle}
         </h1>
       </div>
@@ -126,7 +119,7 @@ export function Navbar({ onOpenMobileMenu }: NavbarProps) {
         {dropdownOpen ? (
           <div
             role="menu"
-            className="animate-modal-card absolute right-0 z-50 mt-2.5 w-[268px] overflow-hidden rounded-2xl border border-amber-900/18 bg-[#FFFDF8] p-3.5 shadow-[0_20px_48px_-14px_rgba(9,15,30,0.34)]"
+            className="animate-modal-card absolute right-0 z-50 mt-2.5 w-[min(268px,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border border-amber-900/18 bg-[#FFFDF8] p-3.5 shadow-[0_20px_48px_-14px_rgba(9,15,30,0.34)]"
           >
             {/* Profile Identity Header */}
             <div className="flex items-center gap-2.5 pb-3">
@@ -153,10 +146,10 @@ export function Navbar({ onOpenMobileMenu }: NavbarProps) {
                   </span>
                   <div className="leading-tight">
                     <p className="text-xs font-semibold text-[#0F172A]">
-                      Owl Familiar
+                      Golden Snitch
                     </p>
                     <p className="text-[10px] font-medium text-slate-500">
-                      {owlEnabled ? "Gliding in library" : "Resting in owlery"}
+                      {owlEnabled ? "Darting freely" : "Caught & resting"}
                     </p>
                   </div>
                 </div>
@@ -165,7 +158,7 @@ export function Navbar({ onOpenMobileMenu }: NavbarProps) {
                   type="button"
                   role="switch"
                   aria-checked={owlEnabled}
-                  aria-label="Toggle Owl Familiar"
+                  aria-label="Toggle Golden Snitch"
                   onClick={toggleEnabled}
                   className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/40 ${
                     owlEnabled ? "bg-[#2563EB]" : "bg-slate-300"
@@ -187,7 +180,7 @@ export function Navbar({ onOpenMobileMenu }: NavbarProps) {
               >
                 <div className="mb-1.5 flex items-center justify-between">
                   <span className="text-[11px] font-medium text-slate-600">
-                    Owl &amp; Branch Scale
+                    Golden Snitch Scale
                   </span>
                   <span className="text-[11px] font-semibold tabular-nums text-[#2563EB]">
                     {sizePx}px
@@ -196,7 +189,7 @@ export function Navbar({ onOpenMobileMenu }: NavbarProps) {
 
                 <div
                   role="group"
-                  aria-label="Owl and branch size"
+                  aria-label="Golden Snitch size"
                   className="grid grid-cols-4 gap-1 rounded-lg border border-amber-900/12 bg-white p-0.5"
                 >
                   {OWL_SIZE_OPTIONS.map((opt) => {

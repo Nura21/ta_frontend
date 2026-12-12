@@ -14,6 +14,7 @@ import {
   apiGet,
   apiPost,
   clearStoredToken,
+  ensureBackendDetected,
   getStoredToken,
   registerUnauthorizedHandler,
   setStoredToken,
@@ -144,6 +145,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     let active = true;
     async function bootstrap() {
+      await ensureBackendDetected();
       const stored = getStoredToken();
       if (!stored) {
         if (active) {

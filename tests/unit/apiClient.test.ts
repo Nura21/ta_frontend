@@ -5,8 +5,10 @@ import {
   apiPost,
   clearStoredToken,
   extractFieldErrors,
+  getBackendMode,
   getStoredToken,
   registerUnauthorizedHandler,
+  resetBackendMode,
   setStoredToken,
 } from "@/lib/apiClient";
 
@@ -26,6 +28,7 @@ describe("apiClient", () => {
 
   beforeEach(() => {
     clearStoredToken();
+    resetBackendMode();
     registerUnauthorizedHandler(null);
     global.fetch = jest.fn();
   });
@@ -144,5 +147,34 @@ describe("apiClient", () => {
 
     expect(getStoredToken()).toBeNull();
     expect(onUnauthorized).toHaveBeenCalledWith("Token has been revoked.");
+  });
+
+  it("automatically falls back to built-in /api SQLite routes when primary API is unreachable", async () => {
+    (global.fetch as jest.Mock)
+      .mockRejectedValueOnce(new TypeError("Failed to fetch"))
+      .mockResolvedValueOnce(
+        mockJsonResponse({
+          success: true,
+          code: "LOGIN_SUCCESS",
+          message: "Welcome back to the Great Library.",
+          data: { access_token: "sqlite-jwt", user: { id: 1, name: "Admin", email: "admin@catalog.test" } },
+        })
+      );
+
+    const res = await apiPost<{ data: { access_token: string } }>(
+      "/auth/login",
+      { email: "admin@catalog.test", password: "Password123!" },
+      { skipAuth: true }
+    );
+
+    expect(global.fetch).toHaveBeenCalledTimes(2);
+    expect((global.fetch as jest.Mock).mock.calls[0][0]).toBe(
+      "http://127.0.0.1:8000/api/auth/login"
+    );
+    expect((global.fetch as jest.Mock).mock.calls[1][0]).toBe(
+      "/api/auth/login"
+    );
+    expect(getBackendMode()).toBe("sqlite");
+    expect(res.data.access_token).toBe("sqlite-jwt");
   });
 });

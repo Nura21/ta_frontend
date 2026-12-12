@@ -24,6 +24,7 @@ import { useToast } from "@/context/ToastContext";
 import { GrimoireModal } from "@/components/modals/GrimoireModal";
 import { EvanescoModal } from "@/components/modals/EvanescoModal";
 import { SpellActionButtons } from "@/components/ui/SpellActionButtons";
+import { WizardingLoader } from "@/components/magic/WizardingLoader";
 import type {
   ApiResponse,
   PaginatedResponse,
@@ -300,7 +301,7 @@ export default function PublishersPage() {
       {/* Publishers Table */}
       <section className="magic-card overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
+          <table className="w-full min-w-[600px] text-left text-sm">
             <thead>
               <tr className="bg-[#090F1E] text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FDE68A]">
                 <th className="w-12 px-4 py-3.5 text-center">No</th>
@@ -313,11 +314,11 @@ export default function PublishersPage() {
             <tbody className="divide-y divide-amber-900/10">
               {loading ? (
                 <tr>
-                  <td
-                    colSpan={5}
-                    className="px-5 py-10 text-center text-xs font-medium text-slate-500"
-                  >
-                    Unrolling Diagon publishing charters...
+                  <td colSpan={5} className="px-5 py-4">
+                    <WizardingLoader
+                      variant="time-turner"
+                      label="Unrolling Diagon publishing charters..."
+                    />
                   </td>
                 </tr>
               ) : publishers.length === 0 ? (

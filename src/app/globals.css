@@ -43,7 +43,8 @@ a,
 select,
 input[type="submit"],
 [role="button"],
-#magical-owl {
+#magical-owl,
+#golden-snitch {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='h' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338BDF8'/%3E%3Cstop offset='55%25' stop-color='%232563EB'/%3E%3Cstop offset='100%25' stop-color='%230F172A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='6' cy='6' r='5.8' fill='%2338BDF8' fill-opacity='0.36'/%3E%3Cpath d='M9 9 L28 28' stroke='url(%23h)' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M9 9 L13 13' stroke='%23FDE68A' stroke-width='3.7' stroke-linecap='round'/%3E%3Cpath d='M6 0.4 L7.5 4.5 L11.6 6 L7.5 7.5 L6 11.6 L4.5 7.5 L0.4 6 L4.5 4.5 Z' fill='%23FFFFFF' stroke='%2338BDF8' stroke-width='0.75'/%3E%3C/svg%3E") 6 6, pointer;
 }
 
@@ -540,6 +541,141 @@ input[type="submit"],
   }
 }
 
+/* Iconic Wizarding Loaders: Golden Snitch, Time-Turner, Marauder's Map */
+@keyframes snitchHover {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+@keyframes snitchShadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.34;
+  }
+  50% {
+    transform: scaleX(0.72);
+    opacity: 0.16;
+  }
+}
+
+@keyframes snitchWingLeft {
+  0%,
+  100% {
+    transform: rotate(-18deg) scaleY(1);
+  }
+  50% {
+    transform: rotate(22deg) scaleY(0.78);
+  }
+}
+
+@keyframes snitchWingRight {
+  0%,
+  100% {
+    transform: rotate(18deg) scaleY(1);
+  }
+  50% {
+    transform: rotate(-22deg) scaleY(0.78);
+  }
+}
+
+@keyframes timeTurnerRingOuter {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes timeTurnerRingInner {
+  0% {
+    transform: rotate(0deg) scaleX(1);
+  }
+  50% {
+    transform: rotate(180deg) scaleX(0.32);
+  }
+  100% {
+    transform: rotate(360deg) scaleX(1);
+  }
+}
+
+@keyframes timeTurnerSand {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes marauderFootstep {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: scale(0.88);
+  }
+  25%,
+  55% {
+    opacity: 0.95;
+    transform: scale(1.04);
+  }
+  80% {
+    opacity: 0.25;
+    transform: scale(0.95);
+  }
+}
+
+.animate-snitch-hover {
+  animation: snitchHover 2.1s ease-in-out infinite;
+}
+
+.animate-snitch-shadow {
+  animation: snitchShadow 2.1s ease-in-out infinite;
+}
+
+.animate-snitch-wing-left {
+  transform-box: fill-box;
+  transform-origin: 96% 58%;
+  animation: snitchWingLeft 0.26s ease-in-out infinite;
+}
+
+.animate-snitch-wing-right {
+  transform-box: fill-box;
+  transform-origin: 4% 58%;
+  animation: snitchWingRight 0.26s ease-in-out infinite;
+}
+
+.animate-timeturner-outer {
+  transform-box: view-box;
+  transform-origin: 44px 44px;
+  animation: timeTurnerRingOuter 5.5s linear infinite;
+}
+
+.animate-timeturner-inner {
+  transform-box: view-box;
+  transform-origin: 44px 44px;
+  animation: timeTurnerRingInner 2.8s ease-in-out infinite;
+}
+
+.animate-timeturner-sand {
+  animation: timeTurnerSand 1.2s ease-in-out infinite;
+}
+
+.animate-marauder-step {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: marauderFootstep 2.4s ease-in-out infinite;
+}
+
 .animate-astrolabe-cw {
   animation: astrolabeSpinCW 18s linear infinite;
 }
@@ -622,7 +758,15 @@ input[type="submit"],
   .animate-owl-wing-right,
   .animate-owl-eye,
   .animate-owl-perch,
-  .animate-branch-dew {
+  .animate-branch-dew,
+  .animate-snitch-hover,
+  .animate-snitch-shadow,
+  .animate-snitch-wing-left,
+  .animate-snitch-wing-right,
+  .animate-timeturner-outer,
+  .animate-timeturner-inner,
+  .animate-timeturner-sand,
+  .animate-marauder-step {
     animation: none !important;
   }
 
