@@ -1,10 +1,16 @@
 import type { ApiErrorResponse } from "@/types/api";
 
 export const TOKEN_STORAGE_KEY = "digital_book_jwt_token";
+const BACKEND_MODE_KEY = "digital_book_backend_mode";
+const LOCAL_SQLITE_API_BASE = "/api";
 
+export type BackendMode = "laravel" | "sqlite";
 export type UnauthorizedHandler = (message: string) => void;
 
 let unauthorizedHandler: UnauthorizedHandler | null = null;
+let runtimeBackendMode: BackendMode = "laravel";
+let healthProbeCompleted = false;
+let healthProbePromise: Promise<BackendMode> | null = null;
 
 export function registerUnauthorizedHandler(
   handler: UnauthorizedHandler | null
@@ -12,10 +18,114 @@ export function registerUnauthorizedHandler(
   unauthorizedHandler = handler;
 }
 
+function isLocalhostUrl(url: string): boolean {
+  return /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(url);
+}
+
+function isBrowserOnRemoteHost(): boolean {
+  if (typeof window === "undefined") return false;
+  const host = window.location.hostname;
+  return Boolean(host) && host !== "localhost" && host !== "127.0.0.1";
+}
+
+function getConfiguredApiBaseUrl(): string {
+  const raw = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
+  if (raw) {
+    return raw.replace(/\/+$/, "");
+  }
+  return "http://127.0.0.1:8000/api";
+}
+
+function readStoredBackendMode(): BackendMode {
+  if (typeof window === "undefined") return runtimeBackendMode;
+  try {
+    const saved = window.sessionStorage.getItem(BACKEND_MODE_KEY);
+    if (saved === "sqlite") return "sqlite";
+  } catch {
+    // Ignore storage access errors
+  }
+  return runtimeBackendMode;
+}
+
+function setBackendMode(mode: BackendMode): void {
+  runtimeBackendMode = mode;
+  if (typeof window === "undefined") return;
+  try {
+    if (mode === "sqlite") {
+      window.sessionStorage.setItem(BACKEND_MODE_KEY, "sqlite");
+    } else {
+      window.sessionStorage.removeItem(BACKEND_MODE_KEY);
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+}
+
+export function resetBackendMode(): void {
+  healthProbeCompleted = false;
+  healthProbePromise = null;
+  setBackendMode("laravel");
+}
+
+export async function ensureBackendDetected(): Promise<BackendMode> {
+  // Skip live /api/health-check probe during Jest unit tests
+  if (typeof window === "undefined" || process.env.NODE_ENV === "test") {
+    return getBackendMode();
+  }
+
+  if (healthProbeCompleted) {
+    return getBackendMode();
+  }
+
+  const configured = getConfiguredApiBaseUrl();
+  if (isBrowserOnRemoteHost() && isLocalhostUrl(configured)) {
+    healthProbeCompleted = true;
+    setBackendMode("sqlite");
+    return "sqlite";
+  }
+
+  if (!healthProbePromise) {
+    healthProbePromise = (async () => {
+      try {
+        const res = await fetch("/up", {
+          method: "GET",
+          cache: "no-store",
+        });
+        if (res.ok) {
+          const data = (await res.json()) as { mode?: BackendMode };
+          const detected: BackendMode =
+            data.mode === "laravel" ? "laravel" : "sqlite";
+          setBackendMode(detected);
+          healthProbeCompleted = true;
+          return detected;
+        }
+      } catch {
+        // Ignore probe errors and fall back to runtime request check
+      }
+      healthProbeCompleted = true;
+      return getBackendMode();
+    })();
+  }
+
+  return healthProbePromise;
+}
+
+export function getBackendMode(): BackendMode {
+  if (readStoredBackendMode() === "sqlite") {
+    return "sqlite";
+  }
+  const configured = getConfiguredApiBaseUrl();
+  if (isBrowserOnRemoteHost() && isLocalhostUrl(configured)) {
+    return "sqlite";
+  }
+  return "laravel";
+}
+
 export function getApiBaseUrl(): string {
-  const base =
-    process.env.NEXT_PUBLIC_API_BASE_URL || "http://127.0.0.1:8000/api";
-  return base.replace(/\/+$/, "");
+  if (getBackendMode() === "sqlite") {
+    return LOCAL_SQLITE_API_BASE;
+  }
+  return getConfiguredApiBaseUrl();
 }
 
 export function getStoredToken(): string | null {
@@ -105,6 +215,7 @@ export interface ApiRequestOptions extends Omit<RequestInit, "body"> {
   body?: unknown;
   skipAuth?: boolean;
   skipAuthRedirect?: boolean;
+  disableSqliteFallback?: boolean;
 }
 
 export async function apiRequest<T>(
@@ -115,6 +226,7 @@ export async function apiRequest<T>(
     body,
     skipAuth = false,
     skipAuthRedirect = false,
+    disableSqliteFallback = false,
     headers: customHeaders,
     ...rest
   } = options;
@@ -122,7 +234,13 @@ export async function apiRequest<T>(
   const normalizedEndpoint = endpoint.startsWith("/")
     ? endpoint
     : `/${endpoint}`;
-  const url = `${getApiBaseUrl()}${normalizedEndpoint}`;
+
+  if (!disableSqliteFallback) {
+    await ensureBackendDetected();
+  }
+
+  const primaryBase = getApiBaseUrl();
+  const primaryUrl = `${primaryBase}${normalizedEndpoint}`;
 
   const headers = new Headers(customHeaders);
   headers.set("Accept", "application/json");
@@ -135,19 +253,39 @@ export async function apiRequest<T>(
     }
   }
 
+  const requestInit: RequestInit = {
+    ...rest,
+    headers,
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+  };
+
   let response: Response;
   try {
-    response = await fetch(url, {
-      ...rest,
-      headers,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
-    });
+    response = await fetch(primaryUrl, requestInit);
   } catch {
-    throw new ApiError(
-      "Unable to reach the Great Library backend. Check NEXT_PUBLIC_API_BASE_URL and ensure the Laravel API server is running.",
-      0,
-      "NETWORK_ERROR"
-    );
+    // Auto-fallback to built-in Next.js SQLite API when primary Laravel API is unreachable
+    const canFallback =
+      !disableSqliteFallback && primaryBase !== LOCAL_SQLITE_API_BASE;
+
+    if (!canFallback) {
+      throw new ApiError(
+        "Unable to reach the Great Library backend. Check NEXT_PUBLIC_API_BASE_URL or built-in SQLite API.",
+        0,
+        "NETWORK_ERROR"
+      );
+    }
+
+    try {
+      const fallbackUrl = `${LOCAL_SQLITE_API_BASE}${normalizedEndpoint}`;
+      response = await fetch(fallbackUrl, requestInit);
+      setBackendMode("sqlite");
+    } catch {
+      throw new ApiError(
+        "Unable to reach the Great Library backend. Check NEXT_PUBLIC_API_BASE_URL and ensure the API server is running.",
+        0,
+        "NETWORK_ERROR"
+      );
+    }
   }
 
   let payload: unknown = null;

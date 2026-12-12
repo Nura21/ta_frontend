@@ -163,9 +163,17 @@ npx @lhci/cli autorun --config=tests/performance/lighthouserc.json
 
 ---
 
-## Deployment (Vercel)
+## Deployment (Vercel) — Automatic SQLite Fallback
 
 1. Push the repository to GitHub (`.github/workflows/ci.yml` automatically verifies lint, type-check, unit tests, and build).
-2. Import the repository in **Vercel** (zero-config Next.js detection).
-3. Add the environment variable `NEXT_PUBLIC_API_BASE_URL` pointing to your deployed Laravel API URL (e.g., `https://your-laravel-api.example.com/api`).
+2. Import the repository in **Vercel** (Node.js `22.x` via `engines.node`).
+3. **Choose your backend mode**:
+   - **Built-in SQLite Mode (Zero-Config Demo on Vercel)**: Deploy directly without setting `NEXT_PUBLIC_API_BASE_URL` (or whenever the primary Laravel API is unreachable). The app automatically switches to built-in Next.js API Route Handlers (`/api/*`) backed by SQLite (`/tmp/digital_book_catalog.sqlite`) with the exact same 5 tables (`ta_mtr_users`, `ta_mtr_authors`, `ta_mtr_publishers`, `ta_trs_books`, `ta_trs_revoked_tokens`), JWT auth, `422` validation, and `409 Conflict` guards.
+   - **External Laravel Backend Mode**: Set `NEXT_PUBLIC_API_BASE_URL` in Vercel Environment Variables to your deployed Laravel API URL (e.g., `https://your-laravel-api.example.com/api`).
 4. Deploy!
+
+### Seeded SQLite Demo Accounts (Built-in Fallback Mode)
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| Admin | `admin@catalog.test` | `Password123!` |
+| Editor | `editor@catalog.test` | `Password123!` |

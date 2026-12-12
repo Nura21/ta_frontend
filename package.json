@@ -2,6 +2,9 @@
   "name": "ta_frontend",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
     "app": "node scripts/run.mjs",
     "dev": "next dev",
